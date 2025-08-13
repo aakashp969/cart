@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Orders</title>
+  <style>
+    /* Body and background with subtle green grid */
+    body {
+      margin: 0;
+      padding: 2rem 0 4rem;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #0d0d0d;
+      background-image:
+        linear-gradient(rgba(0, 255, 128, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: #b4eeb4;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      user-select: none;
+      position: relative;
+    }
+
+    /* Animated moving green lines overlay */
+    @keyframes moveLines {
+      0% {
+        background-position: 0 0, 0 0;
+      }
+      100% {
+        background-position: 40px 40px, 40px 40px;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 255, 128, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: moveLines 30s linear infinite;
+      z-index: 0;
+    }
+
+    /* Container with subtle glass effect */
+    .container {
+      background: rgba(0, 255, 128, 0.04);
+      backdrop-filter: blur(10px);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 900px;
+      border: 1px solid #2a4a2a;
+      color: #b4eeb4;
+      user-select: text;
+      z-index: 1;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      color: #5ea45e;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      user-select: none;
+      text-transform: uppercase;
+      text-shadow: 0 0 4px rgba(94, 164, 94, 0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: rgba(0, 255, 128, 0.025);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a4a2a;
+      user-select: text;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 255, 128, 0.1);
+      color: #aadbaa;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    th {
+      background-color: rgba(46, 125, 50, 0.5);
+      color: #b4eeb4;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    tr:hover {
+      background-color: rgba(0, 255, 128, 0.08);
+      color: #e0f2e9;
+      cursor: default;
+    }
+
+    p {
+      text-align: center;
+      font-style: italic;
+      margin-top: 1.5rem;
+      color: #aadbaa;
+      user-select: none;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      text-decoration: none;
+      color: #9fcf9f;
+      font-weight: 600;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus {
+      text-decoration: underline;
+      color: #b6eab6;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="All Orders">
+    <h2>📦 All Orders</h2>
+
+    {% if orders %}
+      <table aria-describedby="orders-desc" role="table">
+        <thead>
+          <tr>
+            <th scope="col">Order ID</th>
+            <th scope="col">User</th>
+            <th scope="col">Product</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td>{{ order[0] }}</td>
+              <td>{{ order[1] }}</td>
+              <td>{{ order[2] }}</td>
+              <td>{{ order[3] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p id="orders-desc">No orders yet.</p>
+    {% endif %}
+
+    <a href="/admin" class="back-link" tabindex="0">⬅ Back to Admin Dashboard</a>
+  </div>
+</body>
+</html>

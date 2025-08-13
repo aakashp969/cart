@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1a1a;
+      color: #99ff99;
+      overflow-x: hidden;
+    }
+
+    .welcome-banner {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 6px 0;
+      z-index: 999;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent, rgba(0, 255, 0, 0.05), transparent);
+    }
+
+    .welcome-text {
+      white-space: nowrap;
+      font-size: 1rem;
+      color: rgba(0, 255, 0, 0.07);
+      animation: scrollText 15s linear infinite;
+      font-weight: bold;
+      text-shadow: 0 0 2px rgba(0, 255, 0, 0.1);
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    nav {
+      background: #222;
+      border-bottom: 1px solid #0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 4px rgba(0, 255, 0, 0.1);
+      z-index: 100;
+      gap: 1rem;
+      flex-wrap: nowrap;
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: #0f0;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    /* Search bar styling */
+    #searchInput {
+      padding: 6px 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #2a4a2a;
+      background-color: #1b1b1b;
+      color: #b4eeb4;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      max-width: 400px;
+      flex-grow: 1;
+      margin: 0 1rem;
+    }
+
+    #searchInput::placeholder {
+      color: #608060;
+    }
+
+    #searchInput:focus {
+      border-color: #00ff80;
+      box-shadow: 0 0 6px rgba(29, 34, 41, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-links a {
+      margin-left: 0;
+      text-decoration: none;
+      color: #0f0;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #33ff33;
+    }
+
+    .container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 80px auto 0 auto;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #2b2b2b;
+      border: 1px solid rgba(0, 255, 0, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 255, 0, 0.05);
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 255, 0, 0.1);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      opacity: 0.95;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #90ee90;
+    }
+
+    .price {
+      color: #66ff66;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .buttons a,
+    .buttons form button {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .buttons a {
+      background-color: #0f0;
+      color: #000;
+    }
+
+    .buttons a:hover {
+      background-color: #00cc00;
+    }
+
+    .buttons form button {
+      background-color: #333;
+      color: #0f0;
+    }
+
+    .buttons form button:hover {
+      background-color: #222;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: #555;
+      font-style: italic;
+      padding-bottom: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MODAL STYLES (Shared for Help and Credits) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #1b1b1b;
+      border: 1px solid #33ff33;
+      padding: 20px 30px;
+      color: #99ff99;
+      z-index: 1000;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(51, 255, 51, 0.1);
+      text-align: center;
+    }
+
+    .modal button {
+      margin-top: 15px;
+      background: #33ff33;
+      color: #000;
+      padding: 6px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Text Animation -->
+  <div class="welcome-banner">
+    <div class="welcome-text">👾 Welcome to ELCART 🛒 — Explore the Future of Shopping</div>
+  </div>
+
+  <nav>
+    <h2>🛒 ELCART</h2>
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search products..."
+      aria-label="Search products"
+      autocomplete="off"
+    />
+    <div class="nav-links">
+      <a href="/cart">🛍 View Cart</a>
+      <a href="/my-orders">📦 My Orders</a>
+      <a href="#" onclick="showOwnerDetails()">👤 Credits</a>
+      <a href="#" onclick="showHelp()">❓ Help</a>
+      <a href="/logout">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="card">
+          <img src="{{ product[4] or 'https://via.placeholder.com/300x180?text=No+Image' }}" class="product-img" alt="Product Image">
+          <div class="card-content">
+            <div class="product-title">{{ product[1] }}</div>
+            <div class="price">₹{{ product[2] }}</div>
+            <div class="buttons">
+              <a href="https://www.amazon.in/s?k={{ product[1]|urlencode }}" target="_blank">🔍 View on Amazon</a>
+              <form method="POST" action="/add-to-cart">
+                <input type="hidden" name="product_id" value="{{ product[0] }}">
+                <button type="submit">🛒 Add to Cart</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <footer>
+    🌐 ELCART: Elevating Everyday Shopping
+  </footer>
+
+  <!-- Owner Details Modal -->
+  <div id="ownerModal" class="modal">
+    <h3>👤 DEV & DESIGNED</h3>
+    <p><strong>AAKASH P</strong></p>
+    <p>SAHRDAYA COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+    <button onclick="document.getElementById('ownerModal').style.display='none'">Close</button>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal">
+    <h3>❓ Need Help?</h3>
+    <p>Email: aakash@example.com</p>
+    <p>Phone: +91-9876543210</p>
+    <p>For assistance, reach out to the development team.</p>
+    <button onclick="document.getElementById('helpModal').style.display='none'">Close</button>
+  </div>
+
+  <script>
+    function showOwnerDetails() {
+      document.getElementById('ownerModal').style.display = 'block';
+    }
+    function showHelp() {
+      document.getElementById('helpModal').style.display = 'block';
+    }
+
+    // Optional: Add simple client-side search functionality for products
+    const searchInput = document.getElementById('searchInput');
+    const productCards = document.querySelectorAll('.product-grid .card');
+
+    searchInput.addEventListener('input', () => {
+      const filter = searchInput.value.toLowerCase();
+      productCards.forEach(card => {
+        const title = card.querySelector('.product-title').textContent.toLowerCase();
+        const price = card.querySelector('.price').textContent.toLowerCase();
+        if (title.includes(filter) || price.includes(filter)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

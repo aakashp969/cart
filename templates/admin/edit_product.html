@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Product</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #0d0d0d;
+      background-image: 
+        linear-gradient(rgba(0, 255, 128, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: #b4eeb4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #141414;
+      border: 1px solid #2a4a2a;
+      border-radius: 8px;
+      padding: 30px;
+      width: 350px;
+      box-shadow: 0 0 12px rgba(0, 255, 128, 0.15);
+      animation: fadeIn 0.6s ease-in-out;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      color: #8fbc8f;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    /* Subtle glossy back button */
+    .back-btn {
+  position: static; /* remove absolute positioning */
+  display: inline-block;
+  margin: 20px auto 0 auto;
+  color: #9fcf9f;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-radius: 4px;
+  background: linear-gradient(145deg, rgba(50, 80, 50, 0.15), rgba(0, 255, 128, 0.05));
+  border: 1px solid rgba(0, 255, 128, 0.15);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Center the link */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Optional: if you want it block sized */
+.back-btn:hover {
+  color: #b6eab6;
+  background: linear-gradient(145deg, rgba(50, 80, 50, 0.25), rgba(0, 255, 128, 0.08));
+  border-color: rgba(0, 255, 128, 0.25);
+}
+
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #a5d6a7;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      background-color: #1b1b1b;
+      color: #c8e6c9;
+      border: 1px solid #2a4a2a;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.4);
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 90px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 10px;
+      background-color: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+      transform: translateY(-1px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>✏️ Edit Product</h2>
+    <form method="POST">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" value="{{ product[1] }}" required>
+
+      <label for="price">Price:</label>
+      <input type="number" id="price" step="0.01" name="price" value="{{ product[2] }}" required>
+
+      <label for="description">Description:</label>
+      <textarea id="description" name="description" required>{{ product[3] }}</textarea>
+
+      <label for="image_url">Image URL:</label>
+      <input type="text" id="image_url" name="image_url" value="{{ product[4] }}">
+
+      <button type="submit">💾 Save Changes</button>
+    </form>
+   <a href="/admin" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+</body>
+</html>

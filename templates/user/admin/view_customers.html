@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Customers</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #3e2723, #1b1b1b);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 60px;
+      color: #fff;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      margin: 8px 0;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    li:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #ccc;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+
+    p {
+      text-align: center;
+      font-style: italic;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>👥 All Customers</h2>
+
+    {% if users %}
+      <ul>
+        {% for user in users %}
+          <li>{{ user[1] }} <small>({{ user[2] }})</small></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No users yet.</p>
+    {% endif %}
+
+    <a href="/admin" class="back-link">⬅ Back to Admin Dashboard</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 60px;
+      color: #ccffcc;
+    }
+
+    .cart-container {
+      background: rgba(0, 255, 0, 0.03);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.05);
+      border: 1px solid rgba(0, 255, 0, 0.1);
+      animation: fadeIn 0.6s ease;
+    }
+
+    h2 {
+      text-align: center;
+      color: #99ff99;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 12px;
+      background: rgba(0, 255, 0, 0.03);
+      margin: 8px 0;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #e0ffe0;
+      border: 1px solid rgba(0, 255, 0, 0.05);
+      box-shadow: 0 2px 6px rgba(0, 255, 0, 0.04);
+    }
+
+    .place-order {
+      display: block;
+      margin-top: 20px;
+      padding: 12px;
+      text-align: center;
+      background-color: #2b2b2b;
+      color: #99ff99;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 10px;
+      border: 1px solid #33ff33;
+      transition: all 0.3s ease;
+    }
+
+    .place-order:hover {
+      background-color: #1f1f1f;
+      color: #ccffcc;
+      box-shadow: 0 0 12px rgba(0, 255, 0, 0.15);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #80ffaa;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #ccffcc;
+      text-decoration: underline;
+    }
+
+    p {
+      text-align: center;
+      font-style: italic;
+      color: #b2ffb2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h2>🛒 Your Cart</h2>
+
+    {% if cart_items %}
+      <ul>
+        {% for product in cart_items %}
+          <li><strong>{{ product[1] }}</strong> – ₹{{ product[2] }}</li>
+        {% endfor %}
+      </ul>
+
+      <a href="/place-order" class="place-order">✅ Place Order (Cash on Delivery)</a>
+    {% else %}
+      <p>Your cart is empty.</p>
+    {% endif %}
+
+    <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>
+

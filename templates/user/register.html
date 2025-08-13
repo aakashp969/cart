@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <title>Register | ELCART Cyberpunk</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Share Tech Mono', monospace;
+      color: #0fef52;
+      user-select: none;
+    }
+
+    body {
+      background: #0a0f0a;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(15, 239, 82, 0.05) 0,
+          rgba(15, 239, 82, 0.05) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(15, 239, 82, 0.05) 0,
+          rgba(15, 239, 82, 0.05) 2px,
+          transparent 2px,
+          transparent 8px
+        );
+      background-size: 10px 10px;
+    }
+
+    .container {
+      position: relative;
+      background: rgba(28, 28, 28, 0.5);
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0, 255, 0, 0.1);
+      padding: 35px;
+      width: 340px;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-title {
+      font-size: 1.4rem;
+      color: #00ff00;
+      margin-bottom: 10px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      user-select: none;
+      text-align: center;
+      width: 100%;
+    }
+
+    h2 {
+      color: #00ff00;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      user-select: none;
+      text-align: center;
+      width: 100%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #333;
+      color: #ededed;
+      outline: none;
+      font-size: 1rem;
+      user-select: text;
+    }
+
+    input::placeholder {
+      color: #ccc;
+      opacity: 0.6;
+      font-style: normal;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #00ff00;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background: #00cc00;
+    }
+
+    .login-link {
+      margin-top: 1.3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #0fef5255;
+      user-select: none;
+      width: 100%;
+    }
+    .login-link a {
+      color: #0fef52;
+      font-weight: 700;
+      text-decoration: none;
+      transition: text-decoration 0.3s ease;
+    }
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Face container */
+    .face-container {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px; /* Increased width to avoid wrapping */
+      height: 80px;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.5s ease;
+      opacity: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .face-container.visible {
+      opacity: 1;
+    }
+
+    .face {
+      font-size: 48px;
+      color: #00ff00;
+      line-height: 1;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 56px;
+      white-space: nowrap; /* Prevent line breaks */
+      font-family: 'Segoe UI', monospace, monospace; /* fallback font */
+    }
+
+    /* Smooth eye close effect */
+    .face span {
+      display: inline-block;
+      white-space: nowrap; /* Prevent breaking inside */
+      letter-spacing: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .face.closing-eyes span {
+      opacity: 0.7;
+      transform: scale(0.95);
+    }
+
+    .matrix-background {
+      pointer-events: none;
+      user-select: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      overflow: hidden;
+      background: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0.08;
+      filter: drop-shadow(0 0 1px #0fef5277);
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="matrix-background">
+    <canvas id="matrix"></canvas>
+  </div>
+
+  <div class="container">
+    <div class="logo-title">ELCART</div>
+    <h2>REGISTER</h2>
+
+    <!-- Face popup -->
+    <div class="face-container" id="faceContainer">
+      <div class="face" id="face"><span>ʕ•ᴥ•ʔ</span></div>
+    </div>
+
+    <form method="POST">
+      <input type="text" name="name" placeholder="FULL NAME" required autocomplete="name" />
+      <input type="email" name="email" placeholder="EMAIL" required autocomplete="email" />
+      <input type="password" name="password" placeholder="PASSWORD" required autocomplete="new-password" />
+      <button type="submit">REGISTER</button>
+    </form>
+    <div class="login-link">
+      Already have an account? <a href="/login">Login here</a>
+    </div>
+  </div>
+
+  <script>
+    // Matrix effect
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()*&^%".split('');
+    const fontSize = 16;
+    const columns = Math.floor(width / fontSize);
+    const drops = Array(columns).fill(0);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(10, 15, 10, 0.12)';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#0fef52';
+      ctx.font = fontSize + "px 'Share Tech Mono'";
+
+      for(let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        let x = i * fontSize;
+        let y = drops[i] * fontSize;
+
+        ctx.fillText(text, x, y);
+
+        if(y > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    // Face control
+    const faceContainer = document.getElementById('faceContainer');
+    const face = document.getElementById('face');
+    const faceSpan = face.querySelector('span');
+    const container = document.querySelector('.container');
+
+    const inputName = document.querySelector('input[name="name"]');
+    const inputEmail = document.querySelector('input[name="email"]');
+    const inputPassword = document.querySelector('input[name="password"]');
+
+    function showFaceOpen() {
+      faceSpan.textContent = 'ʕ•ᴥ•ʔ';
+      face.classList.remove('closing-eyes');
+      faceContainer.classList.add('visible');
+      face.style.color = '#00ff00';
+    }
+
+    function showFaceClosed() {
+      faceSpan.textContent = 'ʕ-ᴥ-ʔ';
+      face.classList.add('closing-eyes');
+      faceContainer.classList.add('visible');
+      face.style.color = '#00cc00';
+    }
+
+    function hideFace() {
+      faceContainer.classList.remove('visible');
+    }
+
+    inputEmail.addEventListener('focus', showFaceOpen);
+    inputEmail.addEventListener('input', showFaceOpen);
+    inputEmail.addEventListener('blur', hideFace);
+
+    inputPassword.addEventListener('focus', showFaceClosed);
+    inputPassword.addEventListener('input', showFaceClosed);
+    inputPassword.addEventListener('blur', hideFace);
+
+    inputName.addEventListener('focus', hideFace);
+    inputName.addEventListener('blur', hideFace);
+
+    container.addEventListener('mouseleave', hideFace);
+    container.addEventListener('mouseenter', () => {
+      if(document.activeElement === inputEmail) {
+        showFaceOpen();
+      } else if(document.activeElement === inputPassword) {
+        showFaceClosed();
+      } else {
+        hideFace();
+      }
+    });
+  </script>
+
+</body>
+</html>

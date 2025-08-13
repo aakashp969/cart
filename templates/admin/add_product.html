@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Product</title>
+  <style>
+    /* Reset and body styling with animated green lines background */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #0d0d0d;
+      background-image:
+        linear-gradient(rgba(0, 255, 128, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: #b4eeb4;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated moving green lines overlay */
+    @keyframes moveLines {
+      0% {
+        background-position: 0 0, 0 0;
+      }
+      100% {
+        background-position: 40px 40px, 40px 40px;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 255, 128, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: moveLines 30s linear infinite;
+      z-index: 0;
+    }
+
+    /* Main container for form and list */
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 2rem;
+      max-width: 900px;
+      width: 100%;
+      background-color: #141414;
+      border: 1px solid #2a4a2a;
+      border-radius: 12px;
+      padding: 2rem;
+      animation: fadeIn 0.8s ease-out;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Form styling */
+    form {
+      flex: 1 1 320px;
+      background: rgba(0, 255, 128, 0.05);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 8px rgba(0, 255, 128, 0.1);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      min-width: 320px;
+      max-width: 420px;
+    }
+
+    form h2 {
+      color: #8fbc8f;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #2a4a2a;
+      border-radius: 8px;
+      background-color: #1b1b1b;
+      color: #e0e7e0;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      outline: none;
+    }
+
+    form input[type="text"]:focus,
+    form input[type="number"]:focus,
+    form textarea:focus {
+      border-color: #00ff80;
+      box-shadow: 0 0 6px rgba(29, 34, 41, 0.6);
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    form button {
+      padding: 14px;
+      background-color: #2e7d32;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: #e0f2e9;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 4px rgba(0, 255, 128, 0.4);
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    form button:hover {
+      background-color: #388e3c;
+      transform: translateY(-2px);
+      box-shadow: 0 0 6px rgba(0, 255, 128, 0.5);
+    }
+
+    form .back-link {
+      margin-top: auto;
+      color: #9fcf9f;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+    form .back-link:hover {
+      color: #b6eab6;
+      text-decoration: underline;
+    }
+
+    /* Scroll wrapper with search bar and scroll box */
+    .scroll-wrapper {
+      flex: 1 1 320px;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Search bar styling outside scroll box */
+    .search-container {
+      width: 100%;
+    }
+    .search-container input[type="search"] {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border: 1px solid #2a4a2a;
+      border-radius: 8px;
+      background-color: #1b1b1b;
+      color: #b4eeb4;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .search-container input[type="search"]:focus {
+      border-color: #00ff80;
+      box-shadow: 0 0 6px rgba(29, 34, 41, 0.6);
+    }
+
+    /* Scroll container with scrollbar */
+    .scroll-container {
+      height: 400px;
+      max-height: 400px;
+      overflow: hidden;
+      border: 1px solid #2a4a2a;
+      border-radius: 12px;
+      background: rgba(0, 255, 128, 0.05);
+      padding: 1rem;
+      box-shadow: 0 0 8px rgba(0, 255, 128, 0.1);
+      position: relative;
+      user-select: none;
+      display: block;
+    }
+
+    /* Product list styling */
+    #productList {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-item {
+      padding: 10px 15px;
+      border-bottom: 1px solid rgba(0, 255, 128, 0.2);
+      color: #8fbc8f;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .product-item:hover,
+    .product-item:focus {
+      transform: scale(1.05);
+      z-index: 1;
+      background-color: rgba(0, 255, 128, 0.1);
+      border-color: rgba(0, 255, 128, 0.4);
+      outline: none;
+    }
+
+    /* ELCART label styling */
+    .cart-label {
+      margin-top: 1rem;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      color: #5ea45e; /* low saturated green */
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      user-select: none;
+      max-width: 420px;
+      align-self: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Cart icon styling */
+    .cart-label svg {
+      vertical-align: middle;
+      filter: drop-shadow(0 0 2px rgba(94,164,94,0.6));
+      width: 32px;
+      height: 32px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container" role="main">
+
+    <form method="POST" aria-label="Add New Product Form">
+      <h2>🧾 Add New Product</h2>
+
+      <input type="text" name="name" placeholder="Product Name" required autocomplete="off" />
+      <input type="number" name="price" placeholder="Price (₹)" step="0.01" required autocomplete="off" />
+      <textarea name="description" placeholder="Product Description" required></textarea>
+      <input type="text" name="image_url" placeholder="Image URL (optional)" autocomplete="off" />
+
+      <button type="submit">➕ Add Product</button>
+      <a href="/admin" class="back-link" tabindex="0">⬅ Back to Admin Dashboard</a>
+    </form>
+
+    <div class="scroll-wrapper">
+
+      <div class="search-container">
+        <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products" />
+      </div>
+
+      <div class="scroll-container" tabindex="0" aria-label="Current Products List" role="region">
+        <div id="productList" aria-live="polite" aria-atomic="false" tabindex="0">
+          {% for product in products %}
+            <div class="product-item" tabindex="0">{{ product[1] }} — ₹{{ product[2] }}</div>
+          {% endfor %}
+          {% for product in products %}
+            <div class="product-item" tabindex="0">{{ product[1] }} — ₹{{ product[2] }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cart-label" aria-label="Cart Name">
+      <svg xmlns="http://www.w3.org/2000/svg" 
+           fill="#5ea45e" 
+           viewBox="0 0 24 24" 
+           aria-hidden="true">
+        <path d="M7 18c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm10 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm-12.838-2.62l.03-.073L4 4H2V2h3.2c.356 0 .68.222.803.555L8.14 12H19v2H7.162z"/>
+      </svg>
+      ELCART
+    </div>
+
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const productList = document.getElementById('productList');
+
+    // Duplicate product list content for seamless scroll
+    productList.innerHTML += productList.innerHTML;
+
+    let scrollY = 0;
+    const scrollSpeed = 0.5; // pixels per frame
+    let scrollId;
+
+    function smoothScroll() {
+      scrollY += scrollSpeed;
+      if (scrollY >= productList.scrollHeight / 2) {
+        scrollY = 0;
+      }
+      productList.style.transform = `translateY(-${scrollY}px)`;
+      scrollId = requestAnimationFrame(smoothScroll);
+    }
+
+    // Pause scroll on hover/focus
+    const scrollContainer = document.querySelector('.scroll-container');
+    scrollContainer.addEventListener('mouseenter', () => cancelAnimationFrame(scrollId));
+    scrollContainer.addEventListener('mouseleave', () => scrollId = requestAnimationFrame(smoothScroll));
+    scrollContainer.addEventListener('focusin', () => cancelAnimationFrame(scrollId));
+    scrollContainer.addEventListener('focusout', () => scrollId = requestAnimationFrame(smoothScroll));
+
+    // Search filter and pause scroll on search input
+    searchInput.addEventListener('input', () => {
+      const filter = searchInput.value.toLowerCase();
+      const items = productList.querySelectorAll('.product-item');
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(filter) ? '' : 'none';
+      });
+
+      if (filter.trim() !== '') {
+        cancelAnimationFrame(scrollId);
+      } else {
+        scrollId = requestAnimationFrame(smoothScroll);
+      }
+    });
+
+    // Start scrolling initially
+    scrollId = requestAnimationFrame(smoothScroll);
+  </script>
+
+</body>
+</html>

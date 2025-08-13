@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #3e2723, #1b1b1b);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 60px;
+      color: #fff;
+    }
+
+    .cart-container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      margin: 8px 0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .place-order {
+      display: block;
+      margin-top: 20px;
+      padding: 12px;
+      text-align: center;
+      background-color: #795548;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .place-order:hover {
+      background-color: #5d4037;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #ccc;
+    }
+
+    .back-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    p {
+      text-align: center;
+      font-style: italic;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h2>🛒 Your Cart</h2>
+
+    {% if cart_items %}
+      <ul>
+        {% for product in cart_items %}
+          <li><strong>{{ product[1] }}</strong> - ₹{{ product[2] }}</li>
+        {% endfor %}
+      </ul>
+
+      <a href="/place-order" class="place-order">✅ Place Order (Cash on Delivery)</a>
+    {% else %}
+      <p>Your cart is empty.</p>
+    {% endif %}
+
+    <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>

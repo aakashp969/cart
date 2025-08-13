@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Customers</title>
+  <style>
+    /* Body and background with subtle green grid */
+    body {
+      margin: 0;
+      padding: 2rem 0 4rem;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #0d0d0d;
+      background-image:
+        linear-gradient(rgba(0, 255, 128, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: #b4eeb4;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+      user-select: none;
+      position: relative;
+    }
+
+    /* Animated moving green lines overlay */
+    @keyframes moveLines {
+      0% {
+        background-position: 0 0, 0 0;
+      }
+      100% {
+        background-position: 40px 40px, 40px 40px;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 255, 128, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 128, 0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: moveLines 30s linear infinite;
+      z-index: 0;
+    }
+
+    /* Container with subtle glass effect */
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: rgba(0, 255, 128, 0.04);
+      backdrop-filter: blur(10px);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      border: 1px solid #2a4a2a;
+      z-index: 1;
+      user-select: text;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    /* Fade in animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      color: #5ea45e;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      user-select: none;
+      text-transform: uppercase;
+      text-shadow: 0 0 4px rgba(94, 164, 94, 0.4);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #2a4a2a;
+      border-radius: 12px;
+      background: rgba(0, 255, 128, 0.025);
+      scrollbar-width: thin;
+      scrollbar-color: #2a4a2a transparent;
+    }
+
+    /* Scrollbar for webkit */
+    ul::-webkit-scrollbar {
+      width: 8px;
+    }
+    ul::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ul::-webkit-scrollbar-thumb {
+      background-color: #2a4a2a;
+      border-radius: 20px;
+      border: 2px solid transparent;
+    }
+
+    li {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(0, 255, 128, 0.1);
+      color: #8fbc8f;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      cursor: default;
+      user-select: text;
+      transition: background-color 0.25s ease;
+    }
+    li:hover,
+    li:focus {
+      background-color: rgba(0, 255, 128, 0.08);
+      outline: none;
+      color: #b4eeb4;
+    }
+    li small {
+      color: #aadbaa;
+      font-weight: 400;
+      margin-left: 0.8rem;
+      font-size: 0.9rem;
+      user-select: text;
+    }
+
+    p {
+      text-align: center;
+      font-style: italic;
+      color: #aadbaa;
+      margin-top: 1.5rem;
+      user-select: none;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      text-decoration: none;
+      color: #9fcf9f;
+      font-weight: 600;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus {
+      text-decoration: underline;
+      color: #b6eab6;
+      outline: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="All Customers">
+    <h2>👥 All Customers</h2>
+
+    {% if users %}
+      <ul tabindex="0" aria-label="List of customers">
+        {% for user in users %}
+          <li tabindex="0">{{ user[1] }} <small>({{ user[2] }})</small></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No users yet.</p>
+    {% endif %}
+
+    <a href="/admin" class="back-link" tabindex="0">⬅ Back to Admin Dashboard</a>
+  </div>
+</body>
+</html>
